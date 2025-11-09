@@ -1,0 +1,30 @@
+export default async function handler(req, res) {
+  // Solo permitir solicitudes POST (las que vienen desde Roblox)
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Método no permitido. Usa POST.' });
+  }
+
+  try {
+    // Recibir los datos enviados desde Roblox
+    const { enlace } = req.body;
+
+    if (!enlace) {
+      return res.status(400).json({ error: 'Falta el enlace en la solicitud.' });
+    }
+
+    console.log("✅ Enlace recibido desde Roblox:", enlace);
+
+    // Aquí puedes hacer lo que quieras con el enlace:
+    // por ejemplo, guardarlo, enviarlo por correo, o procesarlo.
+    // De momento, solo devolvemos una respuesta de confirmación.
+
+    return res.status(200).json({
+      mensaje: 'Enlace recibido correctamente desde Roblox',
+      enlace_recibido: enlace
+    });
+
+  } catch (error) {
+    console.error('❌ Error al procesar la solicitud:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+}
